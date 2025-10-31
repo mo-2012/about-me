@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>موقعي الشخصي</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(120deg, #f0f0f0, #dbeafe);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin-top: 60px;
+        }
+        h1 { color: #1e3a8a; }
+        p { font-size: 18px; color: #333; }
+        ul { list-style: none; padding: 0; }
+        li {
+            background: white;
+            margin: 5px auto;
+            width: 200px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .socials {
+            margin-top: 20px;
+        }
+        .socials a {
+            margin: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            color: #1e3a8a;
+            transition: 0.3s;
+        }
+        .socials a:hover {
+            color: #2563eb;
+        }
+        .cv-button {
+            margin-top: 30px;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .cv-button:hover {
+            background-color: #1e40af;
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>👋 أهلاً، أنا {{ name }}</h1>
+        <p>{{ about }}</p>
+
+        <h3>🧠 مهاراتي:</h3>
+        <ul>
+            {% for skill in skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="socials">
+            <a href="{{ social_links.facebook }}" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="{{ social_links.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="{{ social_links.gmail }}" target="_blank"><i class="fas fa-envelope"></i></a>
+            <a href="{{ social_links.whatsapp }}" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <a href="{{ cv_link }}" class="cv-button" download>📄 تحميل السيرة الذاتية</a>
+    </div>
+</body>
+</html>
